@@ -1,0 +1,10 @@
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "firstName":"anmol",
+    "lastName":"mittal",
+    "email":"a@a.com",
+    "password":"Anmol@123"
+}
+ 
