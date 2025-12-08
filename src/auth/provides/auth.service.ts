@@ -9,7 +9,7 @@ export class AuthService {
     private readonly userService: UserService) {}
 
   public login(email: string, password: string, id: number) {
-    const user = this.userService.findById(id);
+    const user = this.userService.findOneById(id);
     console.log(`logging in user with email ${email} and password ${password}`);
     return 'SAMPLE_TOKEN';
   }

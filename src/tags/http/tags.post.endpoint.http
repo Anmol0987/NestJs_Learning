@@ -1,0 +1,9 @@
+POST http://localhost:3000/tags
+Content-Type: application/json
+
+{
+  "name": "NestJs-1",
+  "slug": "nest-js-1",
+  "description": "All about nestjs",
+  "schema": "{\r\n    \"@context\": \"https://schema.org\",\r\n    \"@type\": \"Person\"\r\n  }"
+}

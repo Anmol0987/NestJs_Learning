@@ -4,7 +4,7 @@ Content-Type: application/json
 {
     "firstName":"anmol",
     "lastName":"mittal",
-    "email":"a@a.com",
+    "email":"aa@a.com",
     "password":"Anmol@123"
 }
  

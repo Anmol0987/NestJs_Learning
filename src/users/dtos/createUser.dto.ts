@@ -23,6 +23,7 @@ export class CreateUserDto {
 
   @IsEmail()
   @IsNotEmpty()
+  @MaxLength(96)
   email: string;
 
   @IsString()
@@ -31,5 +32,7 @@ export class CreateUserDto {
     message:
       'Password ahould ahve one letter lower , upper , number , special character',
   })
+  @MinLength(8)
+  @MaxLength(96)
   password: string;
 }

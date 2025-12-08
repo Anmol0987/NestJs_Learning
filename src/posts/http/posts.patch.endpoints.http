@@ -2,7 +2,7 @@ PATCH http://localhost:3000/posts
 Content-Type: application/json
 
 {
-    "email":"a@a.com",
-    "password":"Anmol@123"
+    "id":13,
+    "title":"updated title",
+    "tags":[1,4]
 }
- 
