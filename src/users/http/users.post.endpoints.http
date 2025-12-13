@@ -4,7 +4,26 @@ Content-Type: application/json
 {
     "firstName":"anmol",
     "lastName":"mittal",
-    "email":"aa@a.com",
+    "email":"idk@a.com",
     "password":"Anmol@123"
 }
  
+
+POST http://localhost:3000/users/create-many
+Content-Type: application/json
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjE0LCJlbWFpbCI6Imlka0BhLmNvbSIsImlhdCI6MTc2NTM2NzM5OCwiZXhwIjoxNzY1MzcwOTk4LCJhdWQiOiJsb2NhbGhvc3Q6MzAwMCIsImlzcyI6ImxvY2FsaG9zdDozMDAwIn0.EC64FxnYN08txmvkOzHRxLn3ImK8ff1DGNekyTOXgHw
+{
+    "users":[
+        {
+        "firstName":"anmol",
+        "lastName":"mittal",
+        "email":"accc11@a123.com",
+        "password":"Anmol@123"
+        },{
+        "firstName":"anmol",
+        "lastName":"mittal",
+        "email":"anmo11lsd@a123.com",
+        "password":"Anmol@123"
+        }
+    ]
+}

@@ -83,11 +83,13 @@ export class Post {
   metaOptions?: MetaData;
 
   @ManyToOne(() => User, (user) => user.posts, {
-    // eager:true,
+    eager:true,
   })
   author: User;
 
-  @ManyToMany(() => Tag,(tag)=>tag.posts)
+  @ManyToMany(() => Tag,(tag)=>tag.posts,{
+    eager:true
+  })
   @JoinTable()
   tags?: Tag[];
 }

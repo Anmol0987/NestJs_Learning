@@ -1,10 +1,8 @@
-POST http://localhost:3000/auth/login
+POST http://localhost:3000/auth/sign-in
 Content-Type: application/json
 
 {
-    "firstName":"anmol",
-    "lastName":"mittal",
-    "email":"a@a.com",
+    "email":"idk@a.com",
     "password":"Anmol@123"
 }
  

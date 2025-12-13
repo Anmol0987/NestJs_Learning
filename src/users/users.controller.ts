@@ -8,12 +8,18 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateUserDto } from './dtos/createUser.dto';
 import { GetUserDto } from './dtos/getuser.dto';
 import { PatchUserDto } from './dtos/patchuser.dto';
 import { UserService } from './providers/users.service';
 import { ApiTags } from '@nestjs/swagger';
+import { CreateManyUserService } from './providers/createManyUser.provider';
+import { CreateManyUserDto } from './dtos/createManyUser.dto';
+import { AccessTokenGuard } from 'src/auth/guard/access-token.guard';
+import { Auth } from 'src/auth/decorators/auth.decorator';
+import { AuthType } from 'src/auth/enum/authType.enum';
 
 /**
  * Controller for managing users.
@@ -38,7 +44,7 @@ export class UsersController {
     @Query('offset', new DefaultValuePipe(1), ParseIntPipe) offset: number,
   ) {
     console.log(getUserDto, limit, offset);
-    return this.userService.findAllUser(getUserDto, limit, offset);
+    // return this.userService.findAllUser(getUserDto, limit, offset);
   }
 
   /**
@@ -47,12 +53,16 @@ export class UsersController {
    * @param createUserDto The data to create a new user.
    *
    * @returns A message indicating that the user was created successfully.
-  */
-@Post()
-  public async createUser(@Body() createUserDto: CreateUserDto) {
-      const user = await this.userService.createUser(createUserDto);
-      console.log(user);
-      return user
+   */
+  @Post()
+  @Auth(AuthType.None)
+  public createUser(@Body() createUserDto: CreateUserDto) {
+    return this.userService.createUser(createUserDto);
+  }
+
+  @Post('/create-many')
+  public async createManyUser(@Body() createManyUser: CreateManyUserDto) {
+    return this.userService.createManyUser(createManyUser);
   }
 
   /**

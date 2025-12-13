@@ -122,12 +122,4 @@ export class CreatePostDto {
   metaOptions?: MetaDataDto|null;
 
 
-  @IsInt()
-  @IsNotEmpty()
-  @ApiProperty({
-    type: 'integer',
-    required: true,
-    example: 1,
-  })
-  authorId:number
 }

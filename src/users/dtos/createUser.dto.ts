@@ -7,6 +7,7 @@ import {
   MaxLength,
   MinLength,
 } from '@nestjs/class-validator';
+import { Unique } from 'typeorm';
 
 export class CreateUserDto {
   @IsString()

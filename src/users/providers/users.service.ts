@@ -1,10 +1,19 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  forwardRef,
+  Inject,
+  Injectable,
+} from '@nestjs/common';
 import { GetUserDto } from '../dtos/getuser.dto';
-import { AuthService } from 'src/auth/provides/auth.service';
+import { AuthService } from 'src/auth/providers/auth.service';
 import { User } from '../user.entity';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserDto } from '../dtos/createUser.dto';
+import { CreateManyUserService } from './createManyUser.provider';
+import { CreateManyUserDto } from '../dtos/createManyUser.dto';
+import { CreateUserService } from './create-user.provider';
+import { FindOneUserByEmailProvider } from './findOneUserByEmail.provider';
 
 /**
  * Service for managing users.
@@ -16,6 +25,10 @@ export class UserService {
    * @param {AuthService} authService - The AuthService instance.
    */
   constructor(
+    private readonly createManyUserService: CreateManyUserService,
+    private readonly createUserService: CreateUserService,
+    private readonly findOneUserByEmailProvider: FindOneUserByEmailProvider,
+
     @Inject(forwardRef(() => AuthService))
     private readonly authService: AuthService,
 
@@ -30,22 +43,22 @@ export class UserService {
    * @returns {array} The array of users matching the search criteria.
    * @throws If the user is not authenticated, an empty array is returned.
    */
-  public findAllUser(getUserDto: GetUserDto, limit: number, offset: number) {
-    if (!this.authService.isAuthenticated()) {
-      console.log('user is authenticated');
-      return [
-        {
-          firstName: 'anmol',
-          email: 'a@a.com',
-        },
-        {
-          firstName: 'anmolkf',
-          email: 'aa@a.com',
-        },
-      ];
-    }
-    return 'user is not authenticated';
-  }
+  // public findAllUser(getUserDto: GetUserDto, limit: number, offset: number) {
+  //   if (!this.authService.isAuthenticated()) {
+  //     console.log('user is authenticated');
+  //     return [
+  //       {
+  //         firstName: 'anmol',
+  //         email: 'a@a.com',
+  //       },
+  //       {
+  //         firstName: 'anmolkf',
+  //         email: 'aa@a.com',
+  //       },
+  //     ];
+  //   }
+  //   return 'user is not authenticated';
+  // }
 
   /**
    * Finds a user by the provided ID.
@@ -57,17 +70,13 @@ export class UserService {
   }
 
   public async createUser(createUserDto: CreateUserDto) {
-    const userExists = await this.usersRepository.findOne({
-      where: {
-        email: createUserDto.email,
-      },
-    });
-    if (userExists) {
-      return 'user already exists';
-    } else {
-      let newUser = this.usersRepository.create(createUserDto);
-      newUser = await this.usersRepository.save(newUser);
-      return newUser;
-    }
+    return await this.createUserService.createUser(createUserDto);
+  }
+  public async createManyUser(createManyUser: CreateManyUserDto) {
+    return this.createManyUserService.createManyUser(createManyUser);
+  }
+
+  public async findUserByEmail(email: string) {
+    return this.findOneUserByEmailProvider.findOneUserByEmail(email);
   }
 }

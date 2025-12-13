@@ -21,6 +21,7 @@ export class User {
         nullable:true,
     })
     lastName:string;
+    
     @Column({
         type:"varchar",
         length:96,
@@ -29,6 +30,7 @@ export class User {
         unique:true,
     })
     email:string;
+
     @Column({
         type:"varchar",
         length:96,
